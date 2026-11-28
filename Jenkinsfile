@@ -17,7 +17,7 @@ pipeline {
                 sh """
                     docker stop demo_ci_container || true
                     docker rm demo_ci_container || true
-                    docker run -d --name demo_ci_container --restart=always -p 8088:80 ${IMAGE_NAME}:${env.BUILD_NUMBER}
+                    docker run -d --name demo_ci_container --restart=always -p 80:80 ${IMAGE_NAME}:${env.BUILD_NUMBER}
                 """
             }
         }
